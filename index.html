@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu?TDAH | Comunidade e Blog sobre Neurodiversidade e TDAH</title>
+    
+    <meta name="description" content="Comunidade e blog sobre TDAH: encontre acolhimento, informações e compartilhe sua experiência sobre neurodiversidade, hiperatividade e impulsividade.">
+    <meta name="keywords" content="TDAH, Transtorno de Déficit de Atenção, comunidade TDAH, neurodiversidade, hiperatividade, impulsividade, procrastinação, saúde mental.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        /* Estilos básicos para o botão 'Leia Mais' */
+        #btn-leia-mais {
+            display: block; 
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff; 
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        #btn-leia-mais:hover {
+            background-color: #0056b3;
+        }
+        
+        /* Estilos para a Frase do Dia na barra lateral */
+        .frase-do-dia-container {
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #a3229b; /* Cor da sua identidade */
+            border-radius: 8px;
+            background-color: #f7f7f7;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Adiciona uma sombra para destacar */
+        }
+        .frase-do-dia-container h2 {
+            color: #a3229b;
+            margin-top: 0;
+            border-bottom: 1px dashed #a3229b;
+            padding-bottom: 10px;
+            font-size: 1.5em; /* Título um pouco maior */
+        }
+        .frase-do-dia-container p {
+            font-style: italic;
+            font-size: 1.2em; /* Frase um pouco maior */
+            line-height: 1.4;
+            color: #333;
+            animation: fadeIn 2s ease-in-out; /* Animação simples para aparecer */
+        }
+
+        /* Animação para a frase do dia */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Ajustes para a main para usar flexbox e organizar o conteúdo e a barra lateral */
+        .container {
+            display: flex; /* Transforma o container em um flex container */
+            gap: 20px; /* Espaço entre os itens (conteúdo principal e aside) */
+            align-items: flex-start; /* Alinha os itens no topo */
+            flex-wrap: wrap; /* Permite que os itens quebrem para a próxima linha em telas menores */
+        }
+
+        .conteudo-principal {
+            /* Proporção 80% */
+            flex: 4; 
+            min-width: 65%; 
+        }
+
+        #frase-do-dia {
+            /* Proporção 20% e Fixo */
+            flex: 1; 
+            min-width: 200px; 
+            max-width: 250px; 
+            position: sticky; 
+            top: 20px; 
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column; 
+                align-items: center; 
+            }
+            .conteudo-principal, #frase-do-dia {
+                min-width: 90%; 
+                max-width: 90%;
+            }
+            #frase-do-dia {
+                position: static; 
+                top: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="img/logo1.png" alt="Logo Eu?Tdah - Pergunta em formato de desenho sobre o TDAH">
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="comunidade.html">Comunidade</a></li>
+                    <li><a href="sobre-mim.html">Sobre mim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="conteudo-principal">
+            <h1 class="titulo-principal">O Coração Inquieto e a Mente Veloz: Entendendo o TDAH</h1>
+
+            <p>O <strong>Transtorno de Déficit de Atenção com Hiperatividade (TDAH)</strong> é, em sua essência, um <strong>transtorno neurobiológico</strong>. Ele se manifesta por sintomas de <strong>desatenção</strong>, <strong>inquietude</strong> e <strong>impulsividade</strong>.</p>
+
+            <p>É importante entender: não se trata de falta de vontade ou falha de caráter. É uma diferença na forma como o cérebro gerencia funções executivas cruciais, como organização, planejamento e, principalmente, <strong>regulação emocional</strong>.</p>
+            
+            <p>É um desafio <strong>crônico</strong> que afeta a vida de crianças, adolescentes e <strong>adultos</strong>, podendo prejudicar o desempenho escolar, profissional e as relações sociais. Mas há caminhos!</p>
+
+            <div id="conteudo-extra" style="display:none;">
+                
+                <h2><strong>Além dos Rótulos: Como o TDAH se Manifesta</strong></h2>
+                
+                <h3>A Desatenção Não é Distração</h3>
+                <p>Para quem vive com TDAH, a desatenção vai muito além de esquecer as chaves. É uma <strong>dificuldade real</strong> de manter o foco em tarefas longas ou monótonas, o que leva à <strong>procrastinação</strong> e a erros por descuido. É aquela sensação de ter a mente em <strong>1000 por hora</strong>, como se vários canais de TV estivessem ligados ao mesmo tempo, competindo pela sua atenção.</p>
+
+                <h3>Hiperatividade e Impulsividade</h3>
+                <p>A <strong>hiperatividade</strong> em adultos pode se manifestar como uma <strong>inquietude interna</strong>, uma necessidade de estar sempre fazendo algo ou uma <strong>fala excessiva</strong>. Já a <strong>impulsividade</strong> pode resultar em interrupções, dificuldade em esperar a vez ou decisões rápidas, gerando arrependimentos. É um desafio constante de <strong>autorregulação</strong> emocional e comportamental.</p>
+
+                <h2><strong>O Impacto Humano: Desafios e Potenciais</strong></h2>
+
+                <h3>O Fardo Emocional</h3>
+                <p>O TDAH traz consigo um <strong>fardo emocional considerável</strong>. A luta diária, a frustração e as críticas constantes (internas e externas) podem levar a uma <strong>baixa autoestima</strong>, ansiedade e, em alguns casos, <strong>depressão</strong>. É crucial entender que essas pessoas <strong>querem ter sucesso</strong>, mas precisam de <strong>estratégias e suportes diferentes</strong>.</p>
+
+                <h3>Criatividade e Hiperfoco</h3>
+                <p>É fundamental olhar além das dificuldades. Muitas pessoas com TDAH demonstram grande <strong>criatividade</strong>, pensam "fora da caixa" e são capazes de <strong>hiperfocar</strong> em assuntos de seu interesse, atingindo <strong>alta produtividade</strong>. O tratamento busca fornecer as <strong>ferramentas necessárias</strong> para direcionar esse brilho de forma eficaz.</p>
+
+                <h2><strong>O Caminho do Suporte e da Aceitação</strong></h2>
+                
+                <h3>O Alívio do Diagnóstico</h3>
+                <p>O <strong>diagnóstico</strong>, feito por profissionais qualificados, é o primeiro passo para o <strong>alívio</strong>. Ele traz <strong>entendimento</strong> e <strong>validação</strong>, transformando o que parecia ser uma falha pessoal em um <strong>desafio tratável</strong>. O tratamento, que frequentemente combina <strong>terapia</strong> (como TCC) e, em muitos casos, <strong>medicação</strong>, não é uma bengala, mas sim um trampolim.</p>
+
+                <h3>Empatia é o Caminho</h3>
+                <p>Acima de tudo, o TDAH precisa ser abordado com <strong>empatia e paciência</strong>, por todos. É um convite à sociedade para que olhe para a <strong>neurodiversidade</strong> não como um problema a ser corrigido, mas como uma variação natural do funcionamento humano que merece <strong>acolhimento e adaptações</strong>.</p>
+
+            </div>
+            <button id="btn-leia-mais" onclick="alternarConteudo()">Leia Mais</button>
+
+        </section>
+
+        
+
+<aside id="frase-do-dia">
+            <div class="frase-do-dia-container">
+                <h2>Frase do Dia</h2>
+                <p id="frase-texto">Carregando frase...</p>
+            </div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" target="_blank">Facebook</a>
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">TikTok</a>
+            </div>
+            <p>&copy; 2025 Eu?Tdah. Todos os direitos reservados. | <a href="politica.html">Política de Privacidade</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para alternar o conteúdo 'Leia Mais'
+        function alternarConteudo() {
+            var conteudo = document.getElementById("conteudo-extra");
+            var botao = document.getElementById("btn-leia-mais");
+
+            if (conteudo.style.display === "none") {
+                conteudo.style.display = "block";
+                botao.innerHTML = "Mostrar Menos";
+            } else {
+                conteudo.style.display = "none";
+                botao.innerHTML = "Leia Mais";
+            }
+        }
+        
+        // NOVO: Função para exibir a Frase do Dia FIXA por dia.
+        window.onload = function() {
+            alternarConteudo(); 
+            exibirFraseDoDia();
+        };
+
+        function exibirFraseDoDia() {
+            // Lista de frases, incluindo as motivacionais e inteligentes:
+            const frases = [
+                // Motivacionais e de Acolhimento
+                "Você não é preguiçoso(a), você é neurodivergente. Sua luta é real e seu brilho também é.",
+                "Não é falta de força de vontade, é falta de dopamina. Seja gentil com o seu processo.",
+                "O TDAH pode ser um obstáculo, mas também é um superpoder de criatividade e hiperfoco.",
+                "A jornada do autoconhecimento é a maior ferramenta contra os desafios do TDAH.",
+                "Pequenos passos constantes são melhores do que grandes saltos esporádicos. A organização começa no agora.",
+                
+                // Frases Inteligentes e de Reflexão
+                "A impulsividade é a mente agindo mais rápido que o filtro. Aprender a pausar é a chave para a liberdade.",
+                "TDAH é ter um motor de Ferrari e freios de bicicleta. Não se culpe pela velocidade, apenas fortaleça os freios.",
+                "A desatenção não é sobre não focar, mas sobre focar em tudo ao mesmo tempo. A clareza vem da escolha.",
+                "Seu cérebro é rápido. Aprenda a canalizar essa energia, não a lutar contra ela.",
+                "A diferença entre distração e hiperfoco é o interesse. Encontre o que te apaixona e a atenção virá."
+            ];
+
+            // 1. Pega a data atual
+            const hoje = new Date();
+            // 2. Pega o número do dia do ano (0 a 365)
+            // Isso garante que a frase só mude no dia seguinte
+            const diaDoAno = Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            
+            // 3. Usa o operador MÓDULO (%) para garantir que o número do dia caiba no array de frases.
+            // Ex: Se o dia for 10 e tivermos 5 frases, ele pega a frase no índice (10 % 5) = 0.
+            // No dia 11, pega a frase no índice (11 % 5) = 1. E assim por diante.
+            const indiceFixoDoDia = diaDoAno % frases.length;
+            
+            // Define o texto da frase
+            document.getElementById("frase-texto").textContent = frases[indiceFixoDoDia];
+        }
+    </script>
+
+</body>
+</html>

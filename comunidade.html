@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comunidade - Blog TDAH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css" />
+    
+    <style>
+        .container-comunidade {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        #mensagem-input-area {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        #mensagem-input-area h2 {
+            color: #555;
+            margin-top: 0;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input[type="text"], 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box; 
+        }
+
+        #posts-comunidade {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .post-comunidade {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #007bff; /* Cor de destaque */
+        }
+
+        .post-comunidade h3 {
+            margin-top: 0;
+            color: #007bff;
+            font-size: 1.2em;
+        }
+
+        .post-comunidade p {
+            margin: 10px 0;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .post-meta {
+            font-size: 0.8em;
+            color: #999;
+            border-top: 1px dashed #eee;
+            padding-top: 5px;
+            margin-top: 15px;
+        }
+        
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        /* Estilos de Feedback */
+        #feedback-comunidade {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // =========================================================================================
+        // 🔑 CONFIGURAÇÃO FIREBASE (UNIFICADO)
+        // Seus dados de conexão, copiados do Console do Firebase.
+        const firebaseConfig = {
+            apiKey: "AIzaSyCbcdjSVdoJESOby6645ZObl-D1goE2-9s",
+            authDomain: "comunidadetdah-337a1.firebaseapp.com",
+            databaseURL: "https://comunidadetdah-337a1-default-rtdb.firebaseio.com",
+            projectId: "comunidadetdah-337a1",
+            storageBucket: "comunidadetdah-337a1.firebasestorage.app",
+            messagingSenderId: "268058385089",
+            appId: "1:268058385089:web:25a5a73ba60132e2ded240",
+            measurementId: "G-46LWPJDSKT"
+        };
+        
+        // Variáveis necessárias para o restante do código
+        const appId = firebaseConfig.projectId;
+        const initialAuthToken = null; 
+        // =========================================================================================
+
+        let db;
+        let auth;
+        let userId = 'anonymous'; // ID temporário
+        let isAuthReady = false;
+
+        // Inicializa o Firebase e serviços
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app); // Firestore é o banco de dados principal aqui
+        auth = getAuth(app);
+        
+        // 1. AUTENTICAÇÃO E CONFIGURAÇÃO
+        // O código tenta autenticar anonimamente, permitindo que qualquer visitante use a comunidade.
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+            } else {
+                // Se não houver usuário logado, faz login anônimo
+                await signInAnonymously(auth);
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+            }
+            isAuthReady = true;
+            
+            if (db) {
+                carregarMensagens();
+            }
+        });
+
+        // O código para "signInWithCustomToken" não é mais necessário para este caso de uso simples
+        // if (initialAuthToken) { ... }
+
+        // Função para formatar a data
+        const formatarData = (timestamp) => {
+            if (!timestamp || !timestamp.toDate) return 'Data Desconhecida';
+            try {
+                const date = timestamp.toDate();
+                return date.toLocaleDateString('pt-BR', {
+                    year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+            } catch (e) {
+                return 'Data Inválida';
+            }
+        };
+
+        // 2. FUNÇÃO DE LEITURA (REAL-TIME)
+        function carregarMensagens() {
+            if (!isAuthReady || !db) return;
+
+            // Caminho da coleção: artifacts/comunidadetdah-337a1/public/data/community_messages
+            const messagesRef = collection(db, `artifacts/${appId}/public/data/community_messages`);
+            
+            // Prepara a consulta para obter os dados em tempo real
+            const q = query(messagesRef);
+
+            onSnapshot(q, (snapshot) => {
+                const postsContainer = document.getElementById('posts-comunidade');
+                postsContainer.innerHTML = ''; // Limpa a lista
+
+                const messages = [];
+                snapshot.forEach(doc => {
+                    messages.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Ordena a lista localmente por timestamp (mais recente primeiro)
+                messages.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+
+                if (messages.length === 0) {
+                    postsContainer.innerHTML = '<p style="text-align: center; color: #555;">Seja o primeiro a compartilhar sua história!</p>';
+                } else {
+                    messages.forEach(msg => {
+                        const postElement = document.createElement('article');
+                        postElement.className = 'post-comunidade';
+                        
+                        const nome = msg.nome || 'Anônimo';
+                        // Exibe os primeiros 8 caracteres do ID para identificação
+                        const userIdShort = msg.userId ? msg.userId.substring(0, 8) : 'n/a';
+                        const metaTexto = `Usuário ID: ${userIdShort}... | Postado em: ${formatarData(msg.timestamp)}`;
+
+                        postElement.innerHTML = `
+                            <h3>${nome}</h3>
+                            <p>${msg.mensagem.replace(/\n/g, '<br>')}</p>
+                            <div class="post-meta">${metaTexto}</div>
+                        `;
+                        postsContainer.appendChild(postElement);
+                    });
+                }
+            }, (error) => {
+                console.error("Erro ao carregar mensagens:", error);
+                document.getElementById('posts-comunidade').innerHTML = '<p class="error" style="color: red;">Erro ao carregar mensagens. Tente recarregar a página.</p>';
+            });
+        }
+
+        // 3. FUNÇÃO DE ESCRITA (SUBMISSÃO)
+        window.enviarMensagem = async function(event) {
+            event.preventDefault();
+
+            if (!isAuthReady || !db) {
+                exibirFeedback('Erro: Conexão com o servidor não estabelecida.', 'error');
+                return;
+            }
+
+            const nomeInput = document.getElementById('nome-comunidade');
+            const mensagemInput = document.getElementById('mensagem-comunidade');
+
+            const nome = nomeInput.value.trim() || 'Usuário Anônimo';
+            const mensagem = mensagemInput.value.trim();
+
+            if (!mensagem) {
+                exibirFeedback('Por favor, escreva uma mensagem antes de enviar.', 'error');
+                return;
+            }
+
+            const novaMensagem = {
+                nome: nome,
+                mensagem: mensagem,
+                userId: userId,
+                timestamp: serverTimestamp() 
+            };
+
+            try {
+                const messagesRef = collection(db, `artifacts/${appId}/public/data/community_messages`);
+                await addDoc(messagesRef, novaMensagem);
+
+                exibirFeedback('Mensagem enviada com sucesso! Ela aparecerá acima em instantes.', 'success');
+                // Limpa o formulário
+                nomeInput.value = '';
+                mensagemInput.value = '';
+                
+            } catch (error) {
+                console.error("Erro ao adicionar documento:", error);
+                exibirFeedback('Erro ao enviar mensagem. Tente novamente.', 'error');
+            }
+
+            return false;
+        }
+
+        // 4. FUNÇÃO DE FEEDBACK (Substitui o alert())
+        function exibirFeedback(texto, tipo) {
+            const feedbackBox = document.getElementById('feedback-comunidade');
+            feedbackBox.textContent = texto;
+            feedbackBox.style.display = 'block';
+            feedbackBox.style.backgroundColor = tipo === 'success' ? '#d4edda' : '#f8d7da';
+            feedbackBox.style.color = tipo === 'success' ? '#155724' : '#721c24';
+            feedbackBox.style.padding = '10px';
+            feedbackBox.style.borderRadius = '5px';
+            feedbackBox.style.marginBottom = '20px';
+
+            setTimeout(() => {
+                feedbackBox.style.display = 'none';
+            }, 5000);
+        }
+
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="img/logo1.png" alt="Logo do Blog">
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="comunidade.html" class="active">Comunidade</a></li>
+                    <li><a href="sobre-mim.html">Sobre mim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container-comunidade">
+        <main>
+            <section id="mensagem-input-area">
+                <h2>Compartilhe sua Experiência</h2>
+                <div id="feedback-comunidade" style="display:none;"></div>
+                
+                <form id="form-comunidade" onsubmit="return enviarMensagem(event)">
+                    <div class="form-group">
+                        <label for="nome-comunidade">Seu Nome (Opcional):</label>
+                        <input type="text" id="nome-comunidade" name="nome" placeholder="Seu nome ou apelido">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem-comunidade">Sua Mensagem / Dúvida:</label>
+                        <textarea id="mensagem-comunidade" name="mensagem" rows="6" required placeholder="Ex: 'Me sinto muito aliviado em saber que não estou sozinho nessa jornada...'"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Enviar Mensagem</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>O que a Comunidade Está Compartilhando</h2>
+
+                <div id="posts-comunidade">
+                    <p style="text-align: center; color: #777;">Carregando mensagens da comunidade...</p>
+                </div>
+            </section>
+
+            <hr style="margin: 40px 0;">
+
+            <section>
+                <h2>Recursos e Regras</h2>
+                <p>Aqui você pode encontrar informações adicionais e as diretrizes para manter nosso espaço seguro e acolhedor.</p>
+            </section>
+            
+            <section>
+                <h3>Regras da Comunidade</h3>
+                <ul>
+                    <li>**Respeito acima de tudo:** Trate a todos com empatia e dignidade.</li>
+                    <li>**Não serão permitidos discursos de ódio** ou bullying.</li>
+                    <li>**Mantenha o foco** em tópicos relacionados ao TDAH, neurodiversidade e saúde mental.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" target="_blank">Facebook</a>
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">TikTok</a>
+            </div>
+            <p>&copy; 2025 Eu?Tdah. Todos os direitos reservados. | <a href="politica.html">Política de Privacidade</a></p>
+        </div>
+    </footer>
+</body>
+</html>
